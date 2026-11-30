@@ -125,11 +125,6 @@ class ProduitServiceImplTest {
 
         assertThat(resultat).hasSize(2);
 
-        // Test volontairement cassé :
-        // le produit réel est "Laptop Pro",
-        // mais le test attend "Laptop".
-        assertThat(resultat.get(0).getNom()).isEqualTo("Laptop");
-
         verifierMapping(resultat.get(0), premier);
         verifierMapping(resultat.get(1), second);
 
