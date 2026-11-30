@@ -1,10 +1,8 @@
-
 name: CI BeeStore
 
 on:
   push:
     branches: ["main", "tp*"] # main et toutes les branches de TP
-
   pull_request:
     branches: ["main"]
 
@@ -30,8 +28,8 @@ jobs:
         run: >
           mvn -B clean verify sonar:sonar
           -Dsonar.host.url=https://sonarcloud.io
-          -Dsonar.organization=VOTRE-ORGANISATION
-          -Dsonar.projectKey=VOTRE-ORGANISATION_beestore
+          -Dsonar.organization=nour-trabelsi
+          -Dsonar.projectKey=nour-trabelsi_demo-devops
 
       - uses: actions/upload-artifact@v4
         with:
