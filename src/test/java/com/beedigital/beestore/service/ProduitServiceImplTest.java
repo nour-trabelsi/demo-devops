@@ -114,7 +114,7 @@ class ProduitServiceImplTest {
     @Test
     @DisplayName("Lecture : retourner tous les produits mappés en DTO")
     void getTousProduits_doitRetournerListeDeDTO() {
-        Produit premier = creerProduit(1L, "Laptop", 10, true);
+        Produit premier = creerProduit(1L, "Laptop Pro", 10, true);
         Produit second = creerProduit(2L, "Clavier", 5, false);
 
         when(produitRepository.findAll())
@@ -124,6 +124,11 @@ class ProduitServiceImplTest {
                 produitService.getTousProduits();
 
         assertThat(resultat).hasSize(2);
+
+        // Test volontairement cassé :
+        // le produit réel est "Laptop Pro",
+        // mais le test attend "Laptop".
+        assertThat(resultat.get(0).getNom()).isEqualTo("Laptop");
 
         verifierMapping(resultat.get(0), premier);
         verifierMapping(resultat.get(1), second);
@@ -153,7 +158,7 @@ class ProduitServiceImplTest {
     @Test
     @DisplayName("Lecture par ID : retourner le produit existant")
     void getProduitById_produitExistant_doitRetournerProduit() {
-        Produit produit = creerProduit(1L, "Laptop", 10, true);
+        Produit produit = creerProduit(1L, "Laptop Pro", 10, true);
 
         when(produitRepository.findById(1L))
                 .thenReturn(Optional.of(produit));
@@ -342,7 +347,7 @@ class ProduitServiceImplTest {
     void rechercherParCategorie_doitRetournerListeDeDTO() {
         String categorie = "Informatique";
 
-        Produit produit = creerProduit(1L, "Laptop", 10, true);
+        Produit produit = creerProduit(1L, "Laptop Pro", 10, true);
 
         when(produitRepository.findByCategorieIgnoreCase(categorie))
                 .thenReturn(List.of(produit));
@@ -383,7 +388,7 @@ class ProduitServiceImplTest {
     void rechercherParNom_doitRetournerListeDeDTO() {
         String keyword = "Laptop";
 
-        Produit produit = creerProduit(1L, "Laptop", 10, true);
+        Produit produit = creerProduit(1L, "Laptop Pro", 10, true);
 
         when(produitRepository.findByNomContainingIgnoreCase(keyword))
                 .thenReturn(List.of(produit));
@@ -487,7 +492,7 @@ class ProduitServiceImplTest {
     private ProduitRequestDTO creerRequest(Boolean actif) {
         ProduitRequestDTO request = new ProduitRequestDTO();
 
-        request.setNom("Laptop");
+        request.setNom("Laptop Pro");
         request.setDescription("Ordinateur portable professionnel");
         request.setPrix(1299.99);
         request.setStock(10);
